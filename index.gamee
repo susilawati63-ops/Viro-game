@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViroFight: Misi Penyelamatan Sel Tubuh - Game Edukasi Biologi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            user-select: none;
+        }
+        h1, h2, h3, .font-heading {
+            font-family: 'Fredoka', sans-serif;
+        }
+        .custom-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glow-green {
+            box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+        }
+        .glow-cyan {
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+        }
+        .glow-red {
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+        }
+        .animate-bounce-slow {
+            animation: bounce 3s infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 0.4; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+        .pulse-ring {
+            animation: pulse-ring 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Header Navigation -->
+    <header class="w-full bg-slate-900/90 border-b border-slate-800 sticky top-0 z-50 px-4 py-3">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="showScreen('screen-main-menu')">
+                <div class="bg-gradient-to-tr from-emerald-500 to-cyan-500 p-2.5 rounded-xl text-slate-950 font-bold">
+                    <i class="fa-solid fa-virus text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-wide bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">ViroFight</h1>
+                    <p class="text-xs text-slate-400">Biologi Kelas X - SUSILAWATI, S.Pd (UPT SMAN 9 SIDRAP)</p>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="flex items-center space-x-4 bg-slate-800/80 px-4 py-1.5 rounded-full border border-slate-700 text-sm">
+                <div class="flex items-center space-x-1.5 text-amber-400">
+                    <i class="fa-solid fa-star"></i>
+                    <span id="global-score" class="font-bold">0</span> Pts
+                </div>
+                <div class="h-4 w-px bg-slate-700"></div>
+                <div class="flex items-center space-x-1.5 text-cyan-400">
+                    <i class="fa-solid fa-award"></i>
+                    <span id="badge-count" class="font-bold">0/4</span> Lencana
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto p-4 flex flex-col justify-center">
+
+        <!-- SCREEN: MAIN MENU -->
+        <section id="screen-main-menu" class="w-full space-y-8 py-6">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <span class="px-3 py-1 bg-emerald-500/10 text-emerald-400 rounded-full text-xs font-semibold uppercase tracking-wider border border-emerald-500/20">Karya Digital Guru - SUSILAWATI, S.Pd</span>
+                <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight">Misi Penyelamatan Sel Tubuh</h2>
+                <p class="text-slate-400 text-sm md:text-base">Jelajahi dunia mikroskopis virus, pahami mekanisme infeksi, pertahankan sel tubuh, dan kuasai materi biologi Fase E!</p>
+            </div>
+
+            <!-- Level / Mode Selection Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Card 1: Ensiklopedia / Lab Virus -->
+                <div onclick="showScreen('screen-lab-virus')" class="custom-card p-6 rounded-2xl border border-slate-700 hover:border-emerald-500/50 cursor-pointer transform hover:-translate-y-1 transition duration-200 group">
+                    <div class="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center text-emerald-400 text-2xl mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-microscope"></i>
+                    </div>
+                    <span class="text-xs text-emerald-400 font-semibold">Modul 1</span>
+                    <h3 class="text-lg font-bold mt-1 text-slate-100">Lab Virus & Ringkasan</h3>
+                    <p class="text-xs text-slate-400 mt-2">Pelajari sejarah, karakteristik, dan anatomi virus Bakteriofag secara interaktif.</p>
+                </div>
+
+                <!-- Card 2: Daur Hidup -->
+                <div onclick="showScreen('screen-daur-hidup')" class="custom-card p-6 rounded-2xl border border-slate-700 hover:border-cyan-500/50 cursor-pointer transform hover:-translate-y-1 transition duration-200 group">
+                    <div class="w-12 h-12 bg-cyan-500/20 rounded-xl flex items-center justify-center text-cyan-400 text-2xl mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-arrows-spin"></i>
+                    </div>
+                    <span class="text-xs text-cyan-400 font-semibold">Modul 2</span>
+                    <h3 class="text-lg font-bold mt-1 text-slate-100">Simulasi Daur Hidup</h3>
+                    <p class="text-xs text-slate-400 mt-2">Uji pemahamanmu dalam mengurutkan fase Siklus Litik dan Lisogenik.</p>
+                </div>
+
+                <!-- Card 3: Arena Perang Sel -->
+                <div onclick="showScreen('screen-quiz')" class="custom-card p-6 rounded-2xl border border-slate-700 hover:border-rose-500/50 cursor-pointer transform hover:-translate-y-1 transition duration-200 group">
+                    <div class="w-12 h-12 bg-rose-500/20 rounded-xl flex items-center justify-center text-rose-400 text-2xl mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <span class="text-xs text-rose-400 font-semibold">Modul 3</span>
+                    <h3 class="text-lg font-bold mt-1 text-slate-100">Arena Perang Sel</h3>
+                    <p class="text-xs text-slate-400 mt-2">Jawab kuis cepat pencegahan infeksi untuk melepaskan antibody!</p>
+                </div>
+
+                <!-- Card 4: Vaksin Lab -->
+                <div onclick="showScreen('screen-vaksin')" class="custom-card p-6 rounded-2xl border border-slate-700 hover:border-purple-500/50 cursor-pointer transform hover:-translate-y-1 transition duration-200 group">
+                    <div class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center text-purple-400 text-2xl mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-vial-circle-check"></i>
+                    </div>
+                    <span class="text-xs text-purple-400 font-semibold">Modul 4</span>
+                    <h3 class="text-lg font-bold mt-1 text-slate-100">Vaksin & Bioteknologi</h3>
+                    <p class="text-xs text-slate-400 mt-2">Simulasi pembuatan vaksin dan pemanfaatan virus positif bagi sains.</p>
+                </div>
+            </div>
+
+            <!-- Bottom Action Row -->
+            <div class="flex flex-wrap justify-center gap-4 pt-4">
+                <button onclick="showScreen('screen-materi-ringkas')" class="bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-300 border border-emerald-500/40 font-bold px-6 py-3 rounded-xl flex items-center space-x-2 transition">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Baca Rangkuman Materi Biologi Virus</span>
+                </button>
+                <button onclick="showScreen('screen-rapor')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold px-6 py-3 rounded-xl border border-slate-700 flex items-center space-x-2 transition">
+                    <i class="fa-solid fa-file-invoice text-emerald-400"></i>
+                    <span>Lihat Rapor Peneliti & Lencana</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- SCREEN: MATERI RINGKAS LENGKAP -->
+        <section id="screen-materi-ringkas" class="hidden w-full space-y-6">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-bold text-emerald-400"><i class="fa-solid fa-book-open mr-2"></i>Rangkuman Materi Biologi Virus (Kelas X Fase E)</h2>
+                    <p class="text-xs text-slate-400">Disusun oleh: SUSILAWATI, S.Pd - UPT SMAN 9 SIDENRENG RAPPANG</p>
+                </div>
+                <button onclick="showScreen('screen-main-menu')" class="bg-slate-800 hover:bg-slate-700 text-xs px-3 py-2 rounded-lg text-slate-300">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> Kembali
+                </button>
+            </div>
+
+            <div class="custom-card p-6 rounded-2xl space-y-6 text-sm max-h-[70vh] overflow-y-auto pr-2">
+                <!-- Bab 1 -->
+                <div class="space-y-2 border-b border-slate-700 pb-4">
+                    <h3 class="text-lg font-bold text-emerald-300">1. Sejarah Penemuan Virus</h3>
+                    <ul class="list-disc list-inside text-slate-300 space-y-1 text-xs md:text-sm">
+                        <li><strong>Adolf Mayer (1883):</strong> Menemukan penyakit mosaik pada daun tembakau dan menyimpulkan disebabkan oleh bakteri berukuran sangat kecil.</li>
+                        <li><strong>Dmitri Ivanovsky (1892):</strong> Menyaring ekstrak daun tembakau dengan saringan bakteri saringan Porcelain (Chamberland), namun filtratnya tetap menginfeksi tanaman sehat.</li>
+                        <li><strong>Martinus Beijerinck (1899):</strong> Menyimpulkan agen infeksi tersebut agen hidup beracun yang lolos saring (<em>Contagium vivum fluidum</em>).</li>
+                        <li><strong>Wendell Meredith Stanley (1935):</strong> Berhasil mengkristalkan Tobacco Mosaic Virus (TMV) dan membuktikan virus bukan sel biasa.</li>
+                    </ul>
+                </div>
+
+                <!-- Bab 2 -->
+                <div class="space-y-2 border-b border-slate-700 pb-4">
+                    <h3 class="text-lg font-bold text-cyan-300">2. Ciri-Ciri & Karakteristik Virus</h3>
+                    <p class="text-slate-300 text-xs md:text-sm">Virus tergolong sebagai <em>Bentuk Peralihan</em> antara benda mati dan makhluk hidup.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs pt-2">
+                        <div class="bg-slate-800/60 p-3 rounded-xl border border-slate-700">
+                            <span class="font-bold text-emerald-400">Ciri Benda Mati:</span> Dapat dikristalkan saat berada di luar sel inang hidup dan tidak melakukan metabolisme mandiri.
+                        </div>
+                        <div class="bg-slate-800/60 p-3 rounded-xl border border-slate-700">
+                            <span class="font-bold text-emerald-400">Ciri Makhluk Hidup:</span> Memiliki materi genetik (DNA atau RNA) serta mampu bereplikasi jika berada di dalam sel inang hidup (Parasit Obligat).
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bab 3 -->
+                <div class="space-y-2 border-b border-slate-700 pb-4">
+                    <h3 class="text-lg font-bold text-purple-300">3. Perbandingan Siklus Litik & Lisogenik</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs text-left border-collapse border border-slate-700">
+                            <thead>
+                                <tr class="bg-slate-800 text-emerald-400">
+                                    <th class="p-2 border border-slate-700">Aspek Perbandingan</th>
+                                    <th class="p-2 border border-slate-700">Siklus Litik</th>
+                                    <th class="p-2 border border-slate-700">Siklus Lisogenik</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-slate-300">
+                                <tr>
+                                    <td class="p-2 border border-slate-700 font-semibold">Kondisi Sel Inang</td>
+                                    <td class="p-2 border border-slate-700">Pecah / Lisis (Mati)</td>
+                                    <td class="p-2 border border-slate-700">Tetap Hidup & Membelah Normal</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2 border border-slate-700 font-semibold">Materi Genetik Virus</td>
+                                    <td class="p-2 border border-slate-700">Mengambil alih DNA sel inang</td>
+                                    <td class="p-2 border border-slate-700">Menyatu dengan DNA sel (Profag)</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2 border border-slate-700 font-semibold">Waktu / Hasil</td>
+                                    <td class="p-2 border border-slate-700">Singkat, menghasilkan virion baru secara cepat</td>
+                                    <td class="p-2 border border-slate-700">Lama, diturunkan ke anak sel inang</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 2: DAUR HIDUP (PUZZLE SIMULATION) -->
+        <section id="screen-daur-hidup" class="hidden w-full space-y-6">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-bold text-cyan-400"><i class="fa-solid fa-arrows-spin mr-2"></i>Simulasi Daur Hidup Virus</h2>
+                    <p class="text-xs text-slate-400">Susunlah tahapan infeksi **Siklus Litik** sesuai urutan kronologis yang benar!</p>
+                </div>
+                <button onclick="showScreen('screen-main-menu')" class="bg-slate-800 hover:bg-slate-700 text-xs px-3 py-2 rounded-lg text-slate-300">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> Kembali
+                </button>
+            </div>
+
+            <!-- Puzzle Game Area -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Drop Slots -->
+                <div class="custom-card p-6 rounded-2xl space-y-3">
+                    <h3 class="text-sm font-bold text-slate-300 uppercase tracking-wider mb-2">Urutan Siklus Litik (1 - 5)</h3>
+                    
+                    <div id="drop-slots" class="space-y-2.5">
+                        <!-- Slots generated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Available Cards Options -->
+                <div class="custom-card p-6 rounded-2xl space-y-4">
+                    <h3 class="text-sm font-bold text-slate-300 uppercase tracking-wider">Pilih Tahapan Infeksi</h3>
+                    <p class="text-xs text-slate-400">Klik pada tahapan di bawah ini untuk memasukkannya ke dalam urutan yang tepat.</p>
+                    
+                    <div id="cycle-options" class="space-y-2">
+                        <!-- Options generated dynamically -->
+                    </div>
+
+                    <div class="pt-4 flex space-x-3">
+                        <button onclick="resetCyclePuzzle()" class="w-1/2 bg-slate-800 hover:bg-slate-700 text-xs font-bold py-2.5 rounded-lg border border-slate-700">
+                            Reset Urutan
+                        </button>
+                        <button onclick="checkCyclePuzzle()" class="w-1/2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs py-2.5 rounded-lg shadow-md transition">
+                            Verifikasi Jawaban
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 3: ARENA PERANG SEL (QUIZ ARCADE) -->
+        <section id="screen-quiz" class="hidden w-full space-y-6">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-bold text-rose-400"><i class="fa-solid fa-shield-halved mr-2"></i>Arena Perang Sel</h2>
+                    <p class="text-xs text-slate-400">Pertahankan sel inang! Jawab pertanyaan dengan tepat untuk menghancurkan pemicu infeksi.</p>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <span id="quiz-progress" class="text-xs bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700">Soal 1 / 4</span>
+                    <button onclick="showScreen('screen-main-menu')" class="bg-slate-800 hover:bg-slate-700 text-xs px-3 py-2 rounded-lg text-slate-300">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Batal
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Box Container -->
+            <div class="max-w-2xl mx-auto custom-card p-6 md:p-8 rounded-2xl space-y-6">
+                <!-- Question Title -->
+                <div class="space-y-2">
+                    <span id="quiz-category" class="px-2.5 py-1 bg-rose-500/10 text-rose-400 rounded-md text-xs font-semibold border border-rose-500/20">Klasifikasi Virus</span>
+                    <h3 id="quiz-question" class="text-lg md:text-xl font-bold text-slate-100">Loading question...</h3>
+                </div>
+
+                <!-- Answer Choices -->
+                <div id="quiz-options" class="space-y-3">
+                    <!-- Dynamic Buttons -->
+                </div>
+
+                <!-- Feedback Area -->
+                <div id="quiz-feedback" class="hidden p-4 rounded-xl text-sm font-medium"></div>
+
+                <!-- Next Button -->
+                <div class="flex justify-end pt-2">
+                    <button id="btn-next-quiz" onclick="nextQuestion()" class="hidden bg-rose-500 hover:bg-rose-400 text-slate-950 font-bold text-xs px-5 py-2.5 rounded-lg shadow-md transition">
+                        Pertanyaan Selanjutnya <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 4: VAKSIN LAB & BIOTEKNOLOGI -->
+        <section id="screen-vaksin" class="hidden w-full space-y-6">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-bold text-purple-400"><i class="fa-solid fa-vial-circle-check mr-2"></i>Vaksin Lab & Peranan Virus</h2>
+                    <p class="text-xs text-slate-400">Virus tidak selalu merugikan! Jodohkan jenis virus/teknologi dengan peranan yang tepat.</p>
+                </div>
+                <button onclick="showScreen('screen-main-menu')" class="bg-slate-800 hover:bg-slate-700 text-xs px-3 py-2 rounded-lg text-slate-300">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> Kembali
+                </button>
+            </div>
+
+            <div class="custom-card p-6 rounded-2xl space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Matching Item 1 -->
+                    <div class="p-4 bg-slate-800/60 rounded-xl border border-slate-700 space-y-2">
+                        <span class="text-xs text-purple-400 font-bold">Teknologi 1</span>
+                        <h4 class="font-bold text-sm text-slate-200">Vaksin MR / MMR</h4>
+                        <select id="match-1" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-slate-300 focus:outline-none focus:border-purple-500">
+                            <option value="">-- Pilih Peran / Manfaat --</option>
+                            <option value="salah">Penyebab penyakit mosaic pada daun tembakau</option>
+                            <option value="benar">Pencegahan infeksi Campak dan Rubella</option>
+                            <option value="salah">Vektor rekombinasi genetik insulin</option>
+                        </select>
+                    </div>
+
+                    <!-- Matching Item 2 -->
+                    <div class="p-4 bg-slate-800/60 rounded-xl border border-slate-700 space-y-2">
+                        <span class="text-xs text-purple-400 font-bold">Teknologi 2</span>
+                        <h4 class="font-bold text-sm text-slate-200">Bakteriofag dalam Rekayasa Genetik</h4>
+                        <select id="match-2" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-slate-300 focus:outline-none focus:border-purple-500">
+                            <option value="">-- Pilih Peran / Manfaat --</option>
+                            <option value="benar">Vektor pembawa gen asing untuk terapi gen / pembuatan hormon</option>
+                            <option value="salah">Mematikan jaringan paru-paru manusia secara langsung</option>
+                            <option value="salah">Bahan utama pembuatan pupuk pupuk kompos</option>
+                        </select>
+                    </div>
+
+                    <!-- Matching Item 3 -->
+                    <div class="p-4 bg-slate-800/60 rounded-xl border border-slate-700 space-y-2">
+                        <span class="text-xs text-purple-400 font-bold">Teknologi 3</span>
+                        <h4 class="font-bold text-sm text-slate-200">Vaksin Inaktif (Killed Vaccine)</h4>
+                        <select id="match-3" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-slate-300 focus:outline-none focus:border-purple-500">
+                            <option value="">-- Pilih Peran / Manfaat --</option>
+                            <option value="salah">Virus utuh yang masih aktif membelah cepat</option>
+                            <option value="benar">Virus yang dilemahkan/dimatikan untuk memicu pembentukan antibodi</option>
+                            <option value="salah">Zat kimia untuk membunuh bakteri tanah</option>
+                        </select>
+                    </div>
+
+                    <!-- Matching Item 4 -->
+                    <div class="p-4 bg-slate-800/60 rounded-xl border border-slate-700 space-y-2">
+                        <span class="text-xs text-purple-400 font-bold">Teknologi 4</span>
+                        <h4 class="font-bold text-sm text-slate-200">Bakteriofag sebagai Biokontrol</h4>
+                        <select id="match-4" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-slate-300 focus:outline-none focus:border-purple-500">
+                            <option value="">-- Pilih Peran / Manfaat --</option>
+                            <option value="salah">Menghasilkan antibiotik penisilin</option>
+                            <option value="salah">Menyerang sel darah merah manusia</option>
+                            <option value="benar">Mengontrol populasi bakteri patogen secara spesifik</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex justify-end pt-2">
+                    <button onclick="checkVaksinMatching()" class="bg-purple-600 hover:bg-purple-500 text-slate-950 font-bold text-xs px-6 py-3 rounded-xl transition">
+                        Verifikasi Hasil Evaluasi Vaksin
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN: RAPOR PENELITI (RESULTS & BADGES) -->
+        <section id="screen-rapor" class="hidden w-full space-y-6">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-bold text-amber-400"><i class="fa-solid fa-award mr-2"></i>Rapor Peneliti Muda</h2>
+                    <p class="text-xs text-slate-400">Karya Media Edukasi Digital: <strong>SUSILAWATI, S.Pd (UPT SMAN 9 SIDENRENG RAPPANG)</strong></p>
+                </div>
+                <button onclick="showScreen('screen-main-menu')" class="bg-slate-800 hover:bg-slate-700 text-xs px-3 py-2 rounded-lg text-slate-300">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> Kembali
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Score Card -->
+                <div class="custom-card p-6 rounded-2xl flex flex-col items-center justify-center text-center space-y-2">
+                    <div class="w-20 h-20 bg-amber-500/20 text-amber-400 rounded-full flex items-center justify-center text-3xl font-extrabold border border-amber-500/30">
+                        <span id="rapor-total-score">0</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-200">Total Skor Penguasaan</h3>
+                    <p class="text-xs text-slate-400">Target Ketuntasan Minimal: 80 Pts</p>
+                </div>
+
+                <!-- Badges Grid -->
+                <div class="md:col-span-2 custom-card p-6 rounded-2xl space-y-4">
+                    <h3 class="font-bold text-sm text-slate-300 uppercase tracking-wider">Koleksi Lencana (Badges)</h3>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <!-- Badge 1 -->
+                        <div id="badge-item-1" class="p-3 bg-slate-800/40 rounded-xl border border-slate-700/50 flex items-center space-x-3 opacity-50">
+                            <div class="w-10 h-10 bg-emerald-500/20 text-emerald-400 rounded-lg flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-microscope"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-200">Ahli Anatomi</h4>
+                                <p class="text-[10px] text-slate-400">Selesaikan Lab Virus</p>
+                            </div>
+                        </div>
+
+                        <!-- Badge 2 -->
+                        <div id="badge-item-2" class="p-3 bg-slate-800/40 rounded-xl border border-slate-700/50 flex items-center space-x-3 opacity-50">
+                            <div class="w-10 h-10 bg-cyan-500/20 text-cyan-400 rounded-lg flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-dna"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-200">Master Daur Hidup</h4>
+                                <p class="text-[10px] text-slate-400">Urutkan Siklus Litik</p>
+                            </div>
+                        </div>
+
+                        <!-- Badge 3 -->
+                        <div id="badge-item-3" class="p-3 bg-slate-800/40 rounded-xl border border-slate-700/50 flex items-center space-x-3 opacity-50">
+                            <div class="w-10 h-10 bg-rose-500/20 text-rose-400 rounded-lg flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-shield-virus"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-200">Pelindung Sel</h4>
+                                <p class="text-[10px] text-slate-400">Tuntaskan Perang Sel</p>
+                            </div>
+                        </div>
+
+                        <!-- Badge 4 -->
+                        <div id="badge-item-4" class="p-3 bg-slate-800/40 rounded-xl border border-slate-700/50 flex items-center space-x-3 opacity-50">
+                            <div class="w-10 h-10 bg-purple-500/20 text-purple-400 rounded-lg flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-flask-vial"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-200">Inovator Biotek</h4>
+                                <p class="text-[10px] text-slate-400">Pasangkan Evaluasi Vaksin</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Modal / Toast Notification -->
+    <div id="custom-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 max-w-sm w-full p-6 rounded-2xl shadow-2xl text-center space-y-4">
+            <div id="modal-icon" class="w-12 h-12 rounded-full mx-auto flex items-center justify-center text-2xl"></div>
+            <h3 id="modal-title" class="font-bold text-lg text-slate-100">Notification</h3>
+            <p id="modal-message" class="text-xs text-slate-400"></p>
+            <button onclick="closeModal()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-2.5 rounded-xl text-xs border border-slate-700">
+                Tutup
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="w-full bg-slate-900 border-t border-slate-800 py-4 text-center text-xs text-slate-400 space-y-1">
+        <p class="font-semibold text-slate-300">Dikembangkan oleh: SUSILAWATI, S.Pd | UPT SMAN 9 SIDENRENG RAPPANG</p>
+        <p class="text-[11px] text-slate-500">Disusun untuk Program 10.000 Karya Digital Guru 2026 - Dinas Pendidikan Provinsi Sulawesi Selatan</p>
+    </footer>
+
+    <!-- Game Logic JavaScript -->
+    <script>
+        // Game State Variables
+        let totalScore = 0;
+        let badgesEarned = {
+            lab: false,
+            cycle: false,
+            quiz: false,
+            vaksin: false
+        };
+
+        // Screen Navigation Logic
+        function showScreen(screenId) {
+            const screens = ['screen-main-menu', 'screen-lab-virus', 'screen-daur-hidup', 'screen-quiz', 'screen-vaksin', 'screen-rapor', 'screen-materi-ringkas'];
+            screens.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+            const target = document.getElementById(screenId);
+            if (target) target.classList.remove('hidden');
+        }
+
+        // Modal Functionality (Replacing Alert)
+        function showModal(title, message, isSuccess = true) {
+            const modal = document.getElementById('custom-modal');
+            const icon = document.getElementById('modal-icon');
+            const titleEl = document.getElementById('modal-title');
+            const msgEl = document.getElementById('modal-message');
+
+            titleEl.textContent = title;
+            msgEl.textContent = message;
+
+            if (isSuccess) {
+                icon.className = "w-12 h-12 bg-emerald-500/20 text-emerald-400 rounded-full mx-auto flex items-center justify-center text-2xl";
+                icon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+            } else {
+                icon.className = "w-12 h-12 bg-rose-500/20 text-rose-400 rounded-full mx-auto flex items-center justify-center text-2xl";
+                icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        // Global Score Manager
+        function addScore(points, badgeKey = null) {
+            totalScore += points;
+            document.getElementById('global-score').textContent = totalScore;
+            document.getElementById('rapor-total-score').textContent = totalScore;
+
+            if (badgeKey && !badgesEarned[badgeKey]) {
+                badgesEarned[badgeKey] = true;
+                updateBadgesUI();
+            }
+        }
+
+        function updateBadgesUI() {
+            let count = 0;
+            const badgeMapping = {
+                lab: 'badge-item-1',
+                cycle: 'badge-item-2',
+                quiz: 'badge-item-3',
+                vaksin: 'badge-item-4'
+            };
+
+            for (const [key, isEarned] of Object.entries(badgesEarned)) {
+                if (isEarned) {
+                    count++;
+                    const el = document.getElementById(badgeMapping[key]);
+                    if (el) {
+                        el.classList.remove('opacity-50');
+                        el.classList.add('border-emerald-500/40', 'bg-emerald-500/10');
+                    }
+                }
+            }
+            document.getElementById('badge-count').textContent = `${count}/4`;
+        }
+
+        // MODULE 1: LAB VIRUS INSPECTOR
+        const virusPartsData = {
+            'kapsid': {
+                name: 'Kapsid & Asam Nukleat (DNA/RNA)',
+                desc: 'Kapsid adalah selubung protein penyusun virus. Di dalamnya tersimpan materi genetik berupa DNA saja atau RNA saja yang membawa informasi replikasi.'
+            },
+            'leher': {
+                name: 'Leher (Collar)',
+                desc: 'Menghubungkan kepala kapsid dengan selubung ekor serta berfungsi sebagai saluran penyalur materi genetik saat infeksi.'
+            },
+            'selubung': {
+                name: 'Selubung Ekor',
+                desc: 'Tabung berprotein yang berkontraksi untuk menginjeksikan asam nukleat virus masuk menembus dinding sel bakteri inang.'
+            },
+            'serabut': {
+                name: 'Serabut Ekor & Papan Dasar',
+                desc: 'Alat penerima rangsang (reseptor) untuk menempel spesifik pada membran dinding sel inang (Fase Adsorpsi).'
+            }
+        };
+
+        function inspectPart(partKey) {
+            const data = virusPartsData[partKey];
+            const container = document.getElementById('part-info-container');
+            if (data && container) {
+                container.innerHTML = `
+                    <div class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 rounded-lg text-xs font-semibold">
+                        Struktur Teridentifikasi
+                    </div>
+                    <h3 class="text-xl font-bold text-emerald-300">${data.name}</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">${data.desc}</p>
+                `;
+            }
+        }
+
+        function completeLabMod() {
+            if (!badgesEarned.lab) {
+                addScore(25, 'lab');
+                showModal("Modul Selesai!", "Selamat, kamu telah menyelesaikan analisis anatomi virus dan mendapatkan +25 poin!");
+            } else {
+                showModal("Informasi", "Kamu sudah menyelesaikan modul ini sebelumnya.");
+            }
+        }
+
+        // MODULE 2: DAUR HIDUP SIMULATION (PUZZLE)
+        const correctCycleOrder = ["Adsorpsi", "Penetrasi", "Sintesis", "Perakitan", "Lisis"];
+        let userCycleOrder = [null, null, null, null, null];
+
+        const cycleOptionsData = [
+            { id: "Sintesis", text: "Sintesis / Replikasi DNA Virus" },
+            { id: "Adsorpsi", text: "Adsorpsi (Penempelan Ekor)" },
+            { id: "Lisis", text: "Lisis (Pecahnya Sel Inang)" },
+            { id: "Penetrasi", text: "Penetrasi (Injeksi DNA)" },
+            { id: "Perakitan", text: "Perakitan Kapsid & Virus Baru" }
+        ];
+
+        function initCyclePuzzle() {
+            const slotsContainer = document.getElementById('drop-slots');
+            const optionsContainer = document.getElementById('cycle-options');
+
+            slotsContainer.innerHTML = '';
+            optionsContainer.innerHTML = '';
+
+            // Render 5 empty slots
+            userCycleOrder.forEach((item, index) => {
+                const slotDiv = document.createElement('div');
+                slotDiv.className = "flex items-center space-x-3 p-3 bg-slate-800/80 rounded-xl border border-dashed border-slate-700 min-h-[48px]";
+                slotDiv.innerHTML = `
+                    <span class="w-6 h-6 rounded-full bg-slate-700 text-slate-300 text-xs font-bold flex items-center justify-center">${index + 1}</span>
+                    <span class="text-xs text-slate-300 font-medium flex-grow">${item ? item : '<i class="text-slate-500 italic">Kosong (Klik pilihan di kanan)</i>'}</span>
+                `;
+                slotsContainer.appendChild(slotDiv);
+            });
+
+            // Render available options
+            cycleOptionsData.forEach(opt => {
+                const isSelected = userCycleOrder.includes(opt.id);
+                const optBtn = document.createElement('button');
+                optBtn.className = `w-full text-left p-3 rounded-xl text-xs font-medium border transition ${
+                    isSelected 
+                    ? 'bg-slate-800 text-slate-500 border-slate-800 cursor-not-allowed opacity-40' 
+                    : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
+                }`;
+                optBtn.disabled = isSelected;
+                optBtn.textContent = opt.text;
+                optBtn.onclick = () => selectCycleOption(opt.id);
+                optionsContainer.appendChild(optBtn);
+            });
+        }
+
+        function selectCycleOption(optionId) {
+            const emptyIndex = userCycleOrder.indexOf(null);
+            if (emptyIndex !== -1) {
+                userCycleOrder[emptyIndex] = optionId;
+                initCyclePuzzle();
+            }
+        }
+
+        function resetCyclePuzzle() {
+            userCycleOrder = [null, null, null, null, null];
+            initCyclePuzzle();
+        }
+
+        function checkCyclePuzzle() {
+            if (userCycleOrder.includes(null)) {
+                showModal("Belum Lengkap", "Silakan isi semua 5 urutan daur litik sebelum memverifikasi!", false);
+                return;
+            }
+
+            const isCorrect = userCycleOrder.every((val, idx) => val === correctCycleOrder[idx]);
+
+            if (isCorrect) {
+                if (!badgesEarned.cycle) {
+                    addScore(25, 'cycle');
+                    showModal("Urutan Tepat!", "Luar biasa! Kamu berhasil mengurutkan tahapan Daur Litik dengan tepat (+25 Pts).");
+                } else {
+                    showModal("Urutan Tepat!", "Urutan Daur Litik yang kamu masukkan sudah benar!");
+                }
+            } else {
+                showModal("Urutan Masih Keliru", "Urutan tahapan infeksi belum sesuai kronologi yang benar. Coba reset dan susun kembali!", false);
+            }
+        }
+
+        // MODULE 3: QUIZ ARCADE (Expanded Question Bank)
+        const quizData = [
+            {
+                category: "Sejarah Virus",
+                question: "Ilmuwan yang pertama kali berhasil mengkristalkan Tobacco Mosaic Virus (TMV) dan membuktikan bahwa virus dapat dikristalkan adalah...",
+                options: [
+                    "Dmitri Ivanovsky",
+                    "Wendell Meredith Stanley",
+                    "Martinus Beijerinck",
+                    "Adolf Mayer"
+                ],
+                correct: 1
+            },
+            {
+                category: "Karakteristik Virus",
+                question: "Mengapa virus disebut sebagai bentuk peralihan antara benda mati dan makhluk hidup?",
+                options: [
+                    "Dapat bergerak aktif dengan flagela",
+                    "Dapat dikristalkan saat di luar sel, namun dapat bereplikasi di dalam sel inang hidup",
+                    "Memiliki organel sel lengkap seperti ribosom dan sitoplasma",
+                    "Dapat melakukan respirasi secara mandiri"
+                ],
+                correct: 1
+            },
+            {
+                category: "Struktur & Fungsi",
+                question: "Bagian virus Bacteriophage yang berfungsi menyuntikkan DNA ke dalam sel bakteri adalah...",
+                options: [
+                    "Kapsid",
+                    "Serabut Ekor",
+                    "Selubung Ekor",
+                    "Spikula Glikoprotein"
+                ],
+                correct: 2
+            },
+            {
+                category: "Siklus Lisogenik",
+                question: "Pada siklus lisogenik, DNA virus yang menyatu dengan DNA bakteri tanpa merusak sel bakteri disebut...",
+                options: [
+                    "Profag",
+                    "Kapsomer",
+                    "Virion",
+                    "Bakteriofag"
+                ],
+                correct: 0
+            },
+            {
+                category: "Pencegahan Penyakit",
+                question: "Salah satu upaya pencegahan infeksi virus yang paling efektif melalui pembentukan kekebalan spesifik tubuh adalah...",
+                options: [
+                    "Pemberian Antibiotik dosis tinggi",
+                    "Vaksinasi",
+                    "Mengkonsumsi vitamin secara berlebihan",
+                    "Isolasi bahan organik"
+                ],
+                correct: 1
+            }
+        ];
+
+        let currentQuizIndex = 0;
+        let quizScoreTrack = 0;
+
+        function loadQuizQuestion() {
+            const q = quizData[currentQuizIndex];
+            document.getElementById('quiz-progress').textContent = `Soal ${currentQuizIndex + 1} / ${quizData.length}`;
+            document.getElementById('quiz-category').textContent = q.category;
+            document.getElementById('quiz-question').textContent = q.question;
+
+            const optionsBox = document.getElementById('quiz-options');
+            optionsBox.innerHTML = '';
+
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.classList.add('hidden');
+            document.getElementById('btn-next-quiz').classList.add('hidden');
+
+            q.options.forEach((optText, i) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 bg-slate-800 hover:bg-slate-700/80 border border-slate-700 rounded-xl text-xs font-medium text-slate-200 transition flex justify-between items-center";
+                btn.innerHTML = `<span>${optText}</span> <i class="fa-regular fa-circle text-slate-500"></i>`;
+                btn.onclick = () => handleQuizAnswer(i, btn);
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        function handleQuizAnswer(selectedIndex, selectedBtn) {
+            const q = quizData[currentQuizIndex];
+            const feedback = document.getElementById('quiz-feedback');
+            const allBtns = document.querySelectorAll('#quiz-options button');
+
+            allBtns.forEach(b => b.disabled = true);
+
+            if (selectedIndex === q.correct) {
+                selectedBtn.classList.remove('bg-slate-800', 'border-slate-700');
+                selectedBtn.classList.add('bg-emerald-500/20', 'border-emerald-500', 'text-emerald-300');
+                selectedBtn.querySelector('i').className = "fa-solid fa-circle-check text-emerald-400";
+                
+                feedback.className = "p-4 rounded-xl text-xs font-medium bg-emerald-500/10 border border-emerald-500/30 text-emerald-300";
+                feedback.textContent = "Jawaban Tepat! Sel tubuh berhasil dipertahankan dari serangkaian infeksi.";
+                quizScoreTrack += 10;
+            } else {
+                selectedBtn.classList.remove('bg-slate-800', 'border-slate-700');
+                selectedBtn.classList.add('bg-rose-500/20', 'border-rose-500', 'text-rose-300');
+                selectedBtn.querySelector('i').className = "fa-solid fa-circle-xmark text-rose-400";
+
+                feedback.className = "p-4 rounded-xl text-xs font-medium bg-rose-500/10 border border-rose-500/30 text-rose-300";
+                feedback.textContent = `Jawaban Keliru. Kunci Tepat: "${q.options[q.correct]}"`;
+            }
+
+            feedback.classList.remove('hidden');
+            document.getElementById('btn-next-quiz').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuizIndex++;
+            if (currentQuizIndex < quizData.length) {
+                loadQuizQuestion();
+            } else {
+                // Quiz completed
+                if (!badgesEarned.quiz) {
+                    addScore(quizScoreTrack, 'quiz');
+                }
+                showModal("Perang Sel Selesai!", `Misi selesai! Kamu berhasil mengumpulkan total point kuis. Lencana Pelindung Sel diperoleh!`);
+                showScreen('screen-main-menu');
+            }
+        }
+
+        // MODULE 4: VAKSIN MATCHING
+        function checkVaksinMatching() {
+            const m1 = document.getElementById('match-1').value;
+            const m2 = document.getElementById('match-2').value;
+            const m3 = document.getElementById('match-3').value;
+            const m4 = document.getElementById('match-4').value;
+
+            if (m1 === "benar" && m2 === "benar" && m3 === "benar" && m4 === "benar") {
+                if (!badgesEarned.vaksin) {
+                    addScore(25, 'vaksin');
+                    showModal("Evaluasi Sempurna!", "Luar biasa! Kamu memahami betul peranan positif dan penerapan teknologi berbasis virus. Kamu mendapatkan +25 Pts.");
+                } else {
+                    showModal("Jawaban Benar", "Seluruh pasangan teknologi vaksin sudah tepat!");
+                }
+            } else {
+                showModal("Evaluasi Belum Tepat", "Masih ada pasangan peranan virus atau vaksin yang belum tepat. Silakan periksa kembali!", false);
+            }
+        }
+
+        // Initialize App on Window Load
+        window.onload = function() {
+            initCyclePuzzle();
+            loadQuizQuestion();
+            updateBadgesUI();
+        };
+    </script>
+</body>
+</html>
